@@ -6081,8 +6081,8 @@ static const struct SpeciesVariant gSpeciesVariants[NUM_SPECIES] = {
     [SPECIES_SLOWKING] = {
         PAL1(7, 3),
         HCL1(60, 25, 0, FALSE),
-        PAL1(13, 2),
-        HCL1(180, 25, 0, FALSE),
+        PAL2(13, 2),
+        HCL2(180, 25, 0, FALSE),
     },
     [SPECIES_SLOWKING_GALAR] = {
         PAL1(7, 1),
