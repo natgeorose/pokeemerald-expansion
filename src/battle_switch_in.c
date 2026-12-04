@@ -10,6 +10,7 @@
 #include "constants/battle.h"
 #include "constants/moves.h"
 
+void RecordAbilityBattle(enum BattlerId battler, enum Ability ability);
 static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues);
 static bool32 TryHazardsOnSwitchIn(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect, enum Hazards hazardType);
 static bool32 SecondEventBlockEvents(struct BattleCalcValues *calcValues);
@@ -279,6 +280,24 @@ static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues)
             effect = TRUE;
         gBattleStruct->eventState.battlerSwitchIn++;
         break;
+    case FIRST_EVENT_BLOCK_CHARM_ABILITIES:
+    {
+        enum Ability charmAbility = GetBattlerCharmAbility(battler);
+
+        if (charmAbility != ABILITY_NONE
+         && charmAbility != calcValues->abilities[battler]
+         && AbilityBattleEffects(ABILITYEFFECT_ON_SWITCHIN,
+                             battler,
+                             charmAbility,
+                             MOVE_NONE,
+                             gBattleStruct->battlerState[battler].switchIn))
+        {
+            effect = TRUE;
+        }
+
+        gBattleStruct->eventState.battlerSwitchIn++;
+        break;
+    }
     case FIRST_EVENT_BLOCK_IMMUNITY_ABILITIES:
         if (AbilityBattleEffects(ABILITYEFFECT_IMMUNITY, battler, calcValues->abilities[battler], MOVE_NONE, TRUE))
             effect = TRUE;
@@ -315,7 +334,7 @@ static bool32 TryHazardsOnSwitchIn(enum BattlerId battler, enum Ability ability,
     case HAZARDS_NONE:
         break;
     case HAZARDS_SPIKES:
-        if (!IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD)
+        if (!HasBattlerAbility(battler, ABILITY_MAGIC_GUARD)
          && IsBattlerAffectedByHazards(battler, holdEffect, FALSE)
          && IsBattlerGrounded(battler, ability, holdEffect))
         {
@@ -323,6 +342,10 @@ static bool32 TryHazardsOnSwitchIn(enum BattlerId battler, enum Ability ability,
             SetPassiveDamageAmount(battler, spikesDmg);
             SetDmgHazardsBattlescript(battler, B_MSG_PKMNHURTBYSPIKES);
             effect = TRUE;
+        }
+        else if (HasBattlerAbility(battler, ABILITY_MAGIC_GUARD))
+        {
+            RecordAbilityBattle(battler, ABILITY_MAGIC_GUARD);
         }
         break;
     case HAZARDS_STICKY_WEB:
@@ -370,7 +393,8 @@ static bool32 TryHazardsOnSwitchIn(enum BattlerId battler, enum Ability ability,
         }
         break;
     case HAZARDS_STEALTH_ROCK:
-        if (IsBattlerAffectedByHazards(battler, holdEffect, FALSE) && ability != ABILITY_MAGIC_GUARD)
+        if (IsBattlerAffectedByHazards(battler, holdEffect, FALSE)
+            && !HasBattlerAbility(battler, ABILITY_MAGIC_GUARD))
         {
             gBattleStruct->passiveHpUpdate[battler] = GetStealthHazardDamage(TYPE_SIDE_HAZARD_POINTED_STONES, battler);
             if (gBattleStruct->passiveHpUpdate[battler] != 0)
@@ -381,7 +405,8 @@ static bool32 TryHazardsOnSwitchIn(enum BattlerId battler, enum Ability ability,
         }
         break;
     case HAZARDS_STEELSURGE:
-        if (IsBattlerAffectedByHazards(battler, holdEffect, FALSE) && ability != ABILITY_MAGIC_GUARD)
+        if (IsBattlerAffectedByHazards(battler, holdEffect, FALSE)
+            && !HasBattlerAbility(battler, ABILITY_MAGIC_GUARD))
         {
             gBattleStruct->passiveHpUpdate[battler] = GetStealthHazardDamage(TYPE_SIDE_HAZARD_SHARP_STEEL, battler);
             if (gBattleStruct->passiveHpUpdate[battler] != 0)

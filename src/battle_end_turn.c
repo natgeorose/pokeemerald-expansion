@@ -141,20 +141,26 @@ static bool32 HandleEndTurnWeatherDamage(enum BattlerId battler)
         }
         break;
     case BATTLE_WEATHER_SANDSTORM:
-        if (ability != ABILITY_SAND_VEIL
+                if (ability != ABILITY_SAND_VEIL
          && ability != ABILITY_SAND_FORCE
          && ability != ABILITY_SAND_RUSH
-         && ability != ABILITY_OVERCOAT
+         && !HasBattlerAbility(battler, ABILITY_OVERCOAT)
          && !IS_BATTLER_ANY_TYPE(battler, TYPE_ROCK, TYPE_GROUND, TYPE_STEEL)
          && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
          && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
-         && GetBattlerHoldEffect(battler) != HOLD_EFFECT_SAFETY_GOGGLES
-         && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
+         && GetBattlerHoldEffect(battler) != HOLD_EFFECT_SAFETY_GOGGLES)
         {
-            SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
-            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SANDSTORM;
-            BattleScriptCall(BattleScript_DamagingWeather);
-            effect = TRUE;
+            if (HasBattlerAbility(battler, ABILITY_MAGIC_GUARD))
+            {
+                RecordAbilityBattle(battler, ABILITY_MAGIC_GUARD);
+            }
+            else
+            {
+                SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SANDSTORM;
+                BattleScriptCall(BattleScript_DamagingWeather);
+                effect = TRUE;
+            }
         }
         break;
     case BATTLE_WEATHER_HAIL:
@@ -166,18 +172,24 @@ static bool32 HandleEndTurnWeatherDamage(enum BattlerId battler)
         }
         else if (currBattleWeather == BATTLE_WEATHER_HAIL)
         {
-            if (ability != ABILITY_SNOW_CLOAK
-             && ability != ABILITY_OVERCOAT
+                        if (ability != ABILITY_SNOW_CLOAK
+             && !HasBattlerAbility(battler, ABILITY_OVERCOAT)
              && !IS_BATTLER_OF_TYPE(battler, TYPE_ICE)
              && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
              && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
-             && GetBattlerHoldEffect(battler) != HOLD_EFFECT_SAFETY_GOGGLES
-             && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
+             && GetBattlerHoldEffect(battler) != HOLD_EFFECT_SAFETY_GOGGLES)
             {
-                SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
-                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_HAIL;
-                BattleScriptCall(BattleScript_DamagingWeather);
-                effect = TRUE;
+                if (HasBattlerAbility(battler, ABILITY_MAGIC_GUARD))
+                {
+                    RecordAbilityBattle(battler, ABILITY_MAGIC_GUARD);
+                }
+                else
+                {
+                    SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
+                    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_HAIL;
+                    BattleScriptCall(BattleScript_DamagingWeather);
+                    effect = TRUE;
+                }
             }
         }
         break;
@@ -433,6 +445,20 @@ static bool32 HandleEndTurnFirstEventBlock(enum BattlerId battler)
         gBattleStruct->eventState.endTurnBlock++;
         break;
     }
+    case FIRST_EVENT_BLOCK_END_TURN_CHARM_ABILITIES:
+    {
+        enum Ability charmAbility = GetBattlerCharmAbility(battler);
+
+        if (charmAbility == ABILITY_SHED_SKIN
+         && GetBattlerAbility(battler) != ABILITY_SHED_SKIN)
+        {
+            if (AbilityBattleEffects(ABILITYEFFECT_ENDTURN, battler, charmAbility, MOVE_NONE, TRUE))
+                effect = TRUE;
+        }
+
+        gBattleStruct->eventState.endTurnBlock++;
+        break;
+    }
     case FIRST_EVENT_BLOCK_HEAL_ITEMS:
         if (ItemBattleEffects(battler, 0, GetBattlerHoldEffect(battler), IsLeftoversActivation))
             effect = TRUE;
@@ -490,14 +516,21 @@ static bool32 HandleEndTurnLeechSeed(enum BattlerId battler)
 
     gBattleStruct->eventState.endTurnBattler++;
 
+    if (IsBattlerPresent(drainedBattler)
+     && IsBattlerPresent(receiverBattler)
+     && HasBattlerAbility(drainedBattler, ABILITY_MAGIC_GUARD))
+    {
+        RecordAbilityBattle(drainedBattler, ABILITY_MAGIC_GUARD);
+        return effect;
+    }
+
     if (receiverBattler == 0)
         return effect;
 
     receiverBattler = receiverBattler - 1;
 
     if (IsBattlerPresent(drainedBattler)
-     && IsBattlerPresent(receiverBattler)
-     && !IsAbilityAndRecord(drainedBattler, GetBattlerAbility(drainedBattler), ABILITY_MAGIC_GUARD))
+     && IsBattlerPresent(receiverBattler))
     {
         gBattlerAttacker = receiverBattler;
         gBattlerAbility = gBattleScripting.battler = drainedBattler;

@@ -1986,7 +1986,7 @@ static void Cmd_jumpifability(void)
     {
     default:
         battler = GetBattlerForBattleScript(cmd->battler);
-        if (GetBattlerAbility(battler) == ability)
+        if (HasBattlerAbility(battler, ability))
             hasAbility = TRUE;
         break;
     case BS_ATTACKER_SIDE:
@@ -7468,6 +7468,22 @@ static void Cmd_switchoutabilities(void)
     }
     default:
         break;
+    }
+
+    // Check the battler's charm ability separately.
+    // Avoid activating Regenerator twice if the normal ability already handled it.
+    if (GetBattlerCharmAbility(battler) == ABILITY_REGENERATOR
+     && GetBattlerAbility(battler) != ABILITY_REGENERATOR)
+    {
+        u32 regenerate = GetNonDynamaxMaxHP(battler) / 3;
+        regenerate += gBattleMons[battler].hp;
+        if (regenerate > gBattleMons[battler].maxHP)
+            regenerate = gBattleMons[battler].maxHP;
+        BtlController_EmitSetMonData(battler, B_COMM_TO_CONTROLLER, REQUEST_HP_BATTLE,
+                                        1u << gBattlerPartyIndexes[battler],
+                                        sizeof(regenerate),
+                                        &regenerate);
+        MarkBattlerForControllerExec(battler);
     }
 
     gBattleStruct->battlerState[battler].notOnField = TRUE;

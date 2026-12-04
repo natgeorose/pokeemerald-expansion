@@ -3466,6 +3466,54 @@ static enum MoveEndResult MoveEndAbilities(struct BattleCalcValues *cv)
     return result;
 }
 
+static enum MoveEndResult MoveEndCharmAbilities(struct BattleCalcValues *cv)
+{
+    enum MoveEndResult result = MOVEEND_RESULT_CONTINUE;
+
+    // Only handle charm Rough Skin if the normal ability isn't already
+    // providing the same contact-damage effect.
+    if (GetBattlerCharmAbility(cv->battlerDef) == ABILITY_ROUGH_SKIN
+     && cv->abilities[cv->battlerDef] != ABILITY_ROUGH_SKIN
+     && cv->abilities[cv->battlerDef] != ABILITY_IRON_BARBS
+     && IsBattlerAlive(cv->battlerAtk)
+     && !gSpecialStatuses[cv->battlerAtk].attackerInParty
+     && IsBattlerTurnDamaged(cv->battlerDef, EXCLUDING_SUBSTITUTES)
+     && !CanBattlerAvoidContactEffects(
+            cv->battlerAtk,
+            cv->battlerDef,
+            GetBattlerAbility(cv->battlerAtk),
+            GetBattlerHoldEffect(cv->battlerAtk),
+            cv->move))
+    {
+        gLastUsedAbility = ABILITY_ROUGH_SKIN;
+        gBattlerAbility = cv->battlerDef;
+
+        if (HasBattlerAbility(cv->battlerAtk, ABILITY_MAGIC_GUARD))
+        {
+            // Magic Guard prevents the contact damage.
+            gLastUsedAbility = ABILITY_MAGIC_GUARD;
+            gBattlerAbility = cv->battlerAtk;
+            RecordAbilityBattle(cv->battlerAtk, ABILITY_MAGIC_GUARD);
+            BattleScriptCall(BattleScript_AbilityPopUp);
+        }
+        else
+        {
+            RecordAbilityBattle(cv->battlerDef, ABILITY_ROUGH_SKIN);
+            PREPARE_ABILITY_BUFFER(gBattleTextBuff1, gLastUsedAbility);
+            SetPassiveDamageAmount(
+                cv->battlerAtk,
+                GetNonDynamaxMaxHP(cv->battlerAtk) / (B_ROUGH_SKIN_DMG >= GEN_4 ? 8 : 16));
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_HURT;
+            BattleScriptCall(BattleScript_RoughSkinActivates);
+        }
+
+        result = MOVEEND_RESULT_RUN_SCRIPT;
+    }
+
+    gBattleScripting.moveendState++;
+    return result;
+}
+
 static enum MoveEndResult MoveEndResistBerryMessage(struct BattleCalcValues *cv)
 {
     enum MoveEndResult result = MOVEEND_RESULT_CONTINUE;
@@ -5347,6 +5395,7 @@ static enum MoveEndResult (*const sMoveEndHandlers[])(struct BattleCalcValues *c
     [MOVEEND_RAGE] = MoveEndRage,
     [MOVEEND_BEAK_BLAST] = MoveEndBeakBlast,
     [MOVEEND_ABILITIES] = MoveEndAbilities,
+    [MOVEEND_CHARM_ABILITIES] = MoveEndCharmAbilities,
     [MOVEEND_RESIST_BERRY_MESSAGE] = MoveEndResistBerryMessage,
     [MOVEEND_FORM_CHANGE_ON_HIT] = MoveEndFormChangeOnHit,
     [MOVEEND_ABILITIES_ATTACKER] = MoveEndAbilitiesAttacker,

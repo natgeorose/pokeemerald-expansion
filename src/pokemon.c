@@ -63,6 +63,7 @@
 #include "constants/battle_partner.h"
 #include "constants/battle_script_commands.h"
 #include "constants/battle_string_ids.h"
+#include "constants/charm.h"
 #include "constants/cries.h"
 #include "constants/event_objects.h"
 #include "constants/form_change_types.h"
@@ -2119,6 +2120,9 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
         case MON_DATA_HELD_ITEM:
             retVal = GetSubstruct0(boxMon)->heldItem;
             break;
+        case MON_DATA_CHARM_ID:
+            retVal = GetSubstruct0(boxMon)->charmId;
+            break;
         case MON_DATA_EXP:
             retVal = GetSubstruct0(boxMon)->experience;
             break;
@@ -2633,6 +2637,9 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
         }
         case MON_DATA_HELD_ITEM:
             SET16(GetSubstruct0(boxMon)->heldItem);
+            break;
+        case MON_DATA_CHARM_ID:
+            SET8(GetSubstruct0(boxMon)->charmId);
             break;
         case MON_DATA_EXP:
             SET32(GetSubstruct0(boxMon)->experience);
@@ -3363,6 +3370,81 @@ void RemoveBattleMonPPBonus(struct BattlePokemon *mon, u8 moveIndex)
     mon->ppBonuses &= gPPUpClearMask[moveIndex];
 }
 
+static enum Ability GetCharmAbility(u8 charmId)
+{
+    static const enum Ability sCharmAbilities[CHARMS_COUNT] =
+    {
+        [CHARM_NONE] = ABILITY_NONE,
+        [CHARM_ARMOR_TAIL] = ABILITY_ARMOR_TAIL,
+        [CHARM_BATTLE_ARMOR] = ABILITY_BATTLE_ARMOR,
+        [CHARM_CLEAR_BODY] = ABILITY_CLEAR_BODY,
+        [CHARM_COMPOUND_EYES] = ABILITY_COMPOUND_EYES,
+        [CHARM_CORROSION] = ABILITY_CORROSION,
+        [CHARM_DAUNTLESS_SHIELD] = ABILITY_DAUNTLESS_SHIELD,
+        [CHARM_DOWNLOAD] = ABILITY_DOWNLOAD,
+        [CHARM_EFFECT_SPORE] = ABILITY_EFFECT_SPORE,
+        [CHARM_FILTER] = ABILITY_FILTER,
+        [CHARM_FLASH_FIRE] = ABILITY_FLASH_FIRE,
+        [CHARM_FUR_COAT] = ABILITY_FUR_COAT,
+        [CHARM_GOOEY] = ABILITY_GOOEY,
+        [CHARM_GRASS_PELT] = ABILITY_GRASS_PELT,
+        [CHARM_ICE_BODY] = ABILITY_ICE_BODY,
+        [CHARM_ICE_SCALES] = ABILITY_ICE_SCALES,
+        [CHARM_IMMUNITY] = ABILITY_IMMUNITY,
+        [CHARM_INNER_FOCUS] = ABILITY_INNER_FOCUS,
+        [CHARM_INTIMIDATE] = ABILITY_INTIMIDATE,
+        [CHARM_INTREPID_SWORD] = ABILITY_INTREPID_SWORD,
+        [CHARM_IRON_BARBS] = ABILITY_IRON_BARBS,
+        [CHARM_JUSTIFIED] = ABILITY_JUSTIFIED,
+        [CHARM_LEVITATE] = ABILITY_LEVITATE,
+        [CHARM_LIGHTNING_ROD] = ABILITY_LIGHTNING_ROD,
+        [CHARM_LIMBER] = ABILITY_LIMBER,
+        [CHARM_MAGIC_GUARD] = ABILITY_MAGIC_GUARD,
+        [CHARM_MERCILESS] = ABILITY_MERCILESS,
+        [CHARM_MULTISCALE] = ABILITY_MULTISCALE,
+        [CHARM_MUMMY] = ABILITY_MUMMY,
+        [CHARM_NATURAL_CURE] = ABILITY_NATURAL_CURE,
+        [CHARM_NEUROFORCE] = ABILITY_NEUROFORCE,
+        [CHARM_OBLIVIOUS] = ABILITY_OBLIVIOUS,
+        [CHARM_OVERCOAT] = ABILITY_OVERCOAT,
+        [CHARM_OWN_TEMPO] = ABILITY_OWN_TEMPO,
+        [CHARM_POISON_POINT] = ABILITY_POISON_POINT,
+        [CHARM_QUICK_FEET] = ABILITY_QUICK_FEET,
+        [CHARM_RAIN_DISH] = ABILITY_RAIN_DISH,
+        [CHARM_RECKLESS] = ABILITY_RECKLESS,
+        [CHARM_REGENERATOR] = ABILITY_REGENERATOR,
+        [CHARM_ROCK_HEAD] = ABILITY_ROCK_HEAD,
+        [CHARM_ROUGH_SKIN] = ABILITY_ROUGH_SKIN,
+        [CHARM_RUN_AWAY] = ABILITY_RUN_AWAY,
+        [CHARM_SAND_VEIL] = ABILITY_SAND_VEIL,
+        [CHARM_SAP_SIPPER] = ABILITY_SAP_SIPPER,
+        [CHARM_SCRAPPY] = ABILITY_SCRAPPY,
+        [CHARM_SCREEN_CLEANER] = ABILITY_SCREEN_CLEANER,
+        [CHARM_SHED_SKIN] = ABILITY_SHED_SKIN,
+        [CHARM_SHIELD_DUST] = ABILITY_SHIELD_DUST,
+        [CHARM_SNOW_CLOAK] = ABILITY_SNOW_CLOAK,
+        [CHARM_STAMINA] = ABILITY_STAMINA,
+        [CHARM_STATIC] = ABILITY_STATIC,
+        [CHARM_STORM_DRAIN] = ABILITY_STORM_DRAIN,
+        [CHARM_STURDY] = ABILITY_STURDY,
+        [CHARM_SUPERSWEET_SYRUP] = ABILITY_SUPERSWEET_SYRUP,
+        [CHARM_TECHNICIAN] = ABILITY_TECHNICIAN,
+        [CHARM_THICK_FAT] = ABILITY_THICK_FAT,
+        [CHARM_TINTED_LENS] = ABILITY_TINTED_LENS,
+        [CHARM_TRIAGE] = ABILITY_TRIAGE,
+        [CHARM_UNAWARE] = ABILITY_UNAWARE,
+        [CHARM_UNBURDEN] = ABILITY_UNBURDEN,
+        [CHARM_VITAL_SPIRIT] = ABILITY_VITAL_SPIRIT,
+        [CHARM_WATER_VEIL] = ABILITY_WATER_VEIL,
+        [CHARM_WONDER_SKIN] = ABILITY_WONDER_SKIN,
+    };
+
+    if (charmId >= CHARMS_COUNT)
+        return ABILITY_NONE;
+
+    return sCharmAbilities[charmId];
+}
+
 void PokemonToBattleMon(struct Pokemon *src, struct BattlePokemon *dst)
 {
     s32 i;
@@ -3403,6 +3485,7 @@ void PokemonToBattleMon(struct Pokemon *src, struct BattlePokemon *dst)
     dst->isShiny = IsMonShiny(src);
     dst->affectionHearts = GetMonAffectionHearts(src);
     dst->ability = GetAbilityBySpecies(dst->species, dst->abilityNum);
+    dst->charmAbility = GetCharmAbility(GetMonData(src, MON_DATA_CHARM_ID));
     GetMonData(src, MON_DATA_NICKNAME, nickname);
     StringCopy_Nickname(dst->nickname, nickname);
     GetMonData(src, MON_DATA_OT_NAME, dst->otName);

@@ -3177,6 +3177,7 @@ BattleScript_WeatherFaded::
 	return
 
 BattleScript_DamagingWeather::
+    jumpifability BS_ATTACKER, ABILITY_MAGIC_GUARD, BattleScript_DoTurnDmgEnd
 	printfromtable gSandStormHailDmgStringIds
 	waitmessage B_WAIT_TIME_LONG
 	effectivenesssound
@@ -4124,6 +4125,7 @@ BattleScript_MonWokeUpInUproar::
 	return
 
 BattleScript_PoisonTurnDmg::
+    jumpifability BS_ATTACKER, ABILITY_MAGIC_GUARD, BattleScript_DoTurnDmgEnd
 	printstring STRINGID_PKMNHURTBYPOISON
 	waitmessage B_WAIT_TIME_LONG
 BattleScript_DoStatusTurnDmg::
@@ -4148,11 +4150,13 @@ BattleScript_PoisonHealActivates::
 	return
 
 BattleScript_BurnTurnDmg::
+    jumpifability BS_ATTACKER, ABILITY_MAGIC_GUARD, BattleScript_DoTurnDmgEnd
 	printstring STRINGID_PKMNHURTBYBURN
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_DoStatusTurnDmg
 
 BattleScript_FrostbiteTurnDmg::
+    jumpifability BS_ATTACKER, ABILITY_MAGIC_GUARD, BattleScript_DoTurnDmgEnd
 	printstring STRINGID_PKMNHURTBYFROSTBITE
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_DoStatusTurnDmg
@@ -4297,12 +4301,14 @@ BattleScript_MoveUsedIsInLoveCantAttack::
 	goto BattleScript_MoveEnd
 
 BattleScript_NightmareTurnDmg::
+    jumpifability BS_ATTACKER, ABILITY_MAGIC_GUARD, BattleScript_DoTurnDmgEnd
 	printstring STRINGID_PKMNLOCKEDINNIGHTMARE
 	waitmessage B_WAIT_TIME_LONG
 	volatileanimation BS_ATTACKER, VOLATILE_NIGHTMARE
 	goto BattleScript_DoTurnDmg
 
 BattleScript_CurseTurnDmg::
+    jumpifability BS_ATTACKER, ABILITY_MAGIC_GUARD, BattleScript_DoTurnDmgEnd
 	printstring STRINGID_PKMNAFFLICTEDBYCURSE
 	waitmessage B_WAIT_TIME_LONG
 	volatileanimation BS_ATTACKER, VOLATILE_CURSED
@@ -4451,12 +4457,15 @@ BattleScript_MoveEffectRecoilHP25::
 	return
 
 BattleScript_MoveEffectRecoil::
-	healthbarupdate BS_ATTACKER
-	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
-	printstring STRINGID_PKMNHITWITHRECOIL
-	waitmessage B_WAIT_TIME_LONG
-	tryfaintmon BS_ATTACKER
-	return
+    jumpifability BS_ATTACKER, ABILITY_MAGIC_GUARD, BattleScript_MoveEffectRecoilEnd
+    jumpifability BS_ATTACKER, ABILITY_ROCK_HEAD, BattleScript_MoveEffectRecoilEnd
+    healthbarupdate BS_ATTACKER
+    datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
+    printstring STRINGID_PKMNHITWITHRECOIL
+    waitmessage B_WAIT_TIME_LONG
+    tryfaintmon BS_ATTACKER
+BattleScript_MoveEffectRecoilEnd:
+    return
 
 BattleScript_ItemSteal::
 	playanimation BS_EFFECT_BATTLER, B_ANIM_ITEM_STEAL

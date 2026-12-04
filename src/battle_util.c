@@ -2332,6 +2332,7 @@ bool32 IsPowderMoveBlocked(struct DamageContext *ctx)
 bool32 CanAbilityAbsorbMove(struct DamageContext *ctx)
 {
     const u8 *battleScript = NULL;
+    bool32 isCharmAbility = FALSE;
 
     switch (ctx->abilities[ctx->battlerDef])
     {
@@ -2396,12 +2397,25 @@ bool32 CanAbilityAbsorbMove(struct DamageContext *ctx)
         break;
     }
 
+    // Check the target's charm ability separately.
+    if (battleScript == NULL
+     && GetBattlerCharmAbility(ctx->battlerDef) == ABILITY_SAP_SIPPER
+     && ctx->abilities[ctx->battlerDef] != ABILITY_SAP_SIPPER
+     && ctx->moveType == TYPE_GRASS)
+    {
+        battleScript = AbsorbedByStatIncreaseAbility(ctx, STAT_ATK, 1);
+        isCharmAbility = TRUE;
+    }
+
     if (battleScript == NULL)
         return FALSE;
 
     if (ctx->runScript)
     {
-        gLastUsedAbility = ctx->abilities[ctx->battlerDef];
+        gLastUsedAbility = isCharmAbility
+            ? ABILITY_SAP_SIPPER
+            : ctx->abilities[ctx->battlerDef];
+
         gBattleScripting.battler = gBattlerAbility = ctx->battlerDef;
         BattleScriptCall(battleScript);
     }
@@ -3759,9 +3773,16 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 if (IsBattlerWeatherAffected(GetBattlerHoldEffect(battler), GetWeather(), B_WEATHER_SUN))
                 {
                 SOLAR_POWER_HP_DROP:
-                    SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 8);
-                    BattleScriptCall(BattleScript_SolarPowerActivates);
-                    effect++;
+                    if (HasBattlerAbility(battler, ABILITY_MAGIC_GUARD))
+                    {
+                        RecordAbilityBattle(battler, ABILITY_MAGIC_GUARD);
+                    }
+                    else
+                    {
+                        SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 8);
+                        BattleScriptCall(BattleScript_SolarPowerActivates);
+                        effect++;
+                    }
                 }
                 break;
             case ABILITY_HEALER:
@@ -4065,17 +4086,18 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
              && IsBattlerTurnDamaged(gBattlerTarget, EXCLUDING_SUBSTITUTES)
              && !CanBattlerAvoidContactEffects(gBattlerAttacker, gBattlerTarget, GetBattlerAbility(gBattlerAttacker), GetBattlerHoldEffect(gBattlerAttacker), move))
             {
-                if (!IsAbilityAndRecord(gBattlerAttacker, GetBattlerAbility(gBattlerAttacker), ABILITY_MAGIC_GUARD))
-                {
-                    PREPARE_ABILITY_BUFFER(gBattleTextBuff1, gLastUsedAbility);
-                    SetPassiveDamageAmount(gBattlerAttacker, GetNonDynamaxMaxHP(gBattlerAttacker) / (B_ROUGH_SKIN_DMG >= GEN_4 ? 8 : 16));
-                    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_HURT;
-                    BattleScriptCall(BattleScript_RoughSkinActivates);
-                }
-                else
-                {
-                    BattleScriptCall(BattleScript_AbilityPopUp);
-                }
+            if (!HasBattlerAbility(gBattlerAttacker, ABILITY_MAGIC_GUARD))
+            {
+                PREPARE_ABILITY_BUFFER(gBattleTextBuff1, gLastUsedAbility);
+                SetPassiveDamageAmount(gBattlerAttacker, GetNonDynamaxMaxHP(gBattlerAttacker) / (B_ROUGH_SKIN_DMG >= GEN_4 ? 8 : 16));
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_HURT;
+                BattleScriptCall(BattleScript_RoughSkinActivates);
+            }
+            else
+            {
+                RecordAbilityBattle(gBattlerAttacker, ABILITY_MAGIC_GUARD);
+                BattleScriptCall(BattleScript_AbilityPopUp);
+            }
                 effect++;
             }
             break;
@@ -4445,7 +4467,9 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             if (!IsBattlerAlive(gBattlerAttacker))
                 break;
 
-            if (!IsAbilityAndRecord(gBattlerAttacker, GetBattlerAbility(gBattlerAttacker), ABILITY_MAGIC_GUARD))
+            if (HasBattlerAbility(gBattlerAttacker, ABILITY_MAGIC_GUARD))
+                RecordAbilityBattle(gBattlerAttacker, ABILITY_MAGIC_GUARD);
+            else
                 SetPassiveDamageAmount(gBattlerAttacker, GetNonDynamaxMaxHP(gBattlerAttacker) / 4);
 
             switch (speciesForm)
@@ -4929,6 +4953,24 @@ enum Ability GetBattlerAbility(enum BattlerId battler)
     return GetBattlerAbilityInternal(battler, FALSE, FALSE);
 }
 
+enum Ability GetBattlerCharmAbility(enum BattlerId battler)
+{
+    if (gBattleStruct->battlerState[battler].notOnField
+     || gSpecialStatuses[battler].attackerInParty)
+        return ABILITY_NONE;
+
+    return gBattleMons[battler].charmAbility;
+}
+
+bool32 HasBattlerAbility(enum BattlerId battler, enum Ability ability)
+{
+    if (ability == ABILITY_NONE)
+        return FALSE;
+
+    return GetBattlerAbility(battler) == ability
+        || GetBattlerCharmAbility(battler) == ability;
+}
+
 enum Ability GetBattlerAbilityInternal(enum BattlerId battler, bool32 ignoreMoldBreaker, bool32 noAbilityShield)
 {
     bool32 hasAbilityShield = !noAbilityShield && GetBattlerHoldEffectIgnoreAbility(battler) == HOLD_EFFECT_ABILITY_SHIELD;
@@ -4967,9 +5009,10 @@ enum Ability GetBattlerAbilityInternal(enum BattlerId battler, bool32 ignoreMold
 
 u32 IsAbilityOnSide(enum BattlerId battler, enum Ability ability)
 {
-    if (IsBattlerAlive(battler) && GetBattlerAbility(battler) == ability)
+    if (IsBattlerAlive(battler) && HasBattlerAbility(battler, ability))
         return battler + 1;
-    else if (IsBattlerAlive(GetPartnerBattler(battler)) && GetBattlerAbility(GetPartnerBattler(battler)) == ability)
+    else if (IsBattlerAlive(GetPartnerBattler(battler))
+          && HasBattlerAbility(GetPartnerBattler(battler), ability))
         return GetPartnerBattler(battler) + 1;
     else
         return 0;
@@ -4979,7 +5022,7 @@ u32 IsAbilityOnField(enum Ability ability)
 {
     for (enum BattlerId i = 0; i < gBattlersCount; i++)
     {
-        if (IsBattlerAlive(i) && GetBattlerAbility(i) == ability)
+        if (IsBattlerAlive(i) && HasBattlerAbility(i, ability))
             return i + 1;
     }
 
@@ -6676,6 +6719,16 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         break;
     }
 
+     // attacker's charm ability
+    if (GetBattlerCharmAbility(battlerAtk) == ABILITY_RECKLESS
+     && ctx->abilities[battlerAtk] != ABILITY_RECKLESS
+     && (moveEffect == EFFECT_RECOIL || moveEffect == EFFECT_RECOIL_IF_MISS))
+    {
+        modifier = uq4_12_multiply(modifier, UQ_4_12(1.2));
+        if (ctx->updateFlags)
+            RecordAbilityBattle(battlerAtk, ABILITY_RECKLESS);
+    }
+
     // field abilities
     enum BattlerId fieldAbilityBattler = MAX_BATTLERS_COUNT;
     if ((moveType == TYPE_DARK && DmgCalc_IsAbilityOnField(ABILITY_DARK_AURA, ctx->abilities, &fieldAbilityBattler))
@@ -7243,6 +7296,32 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
         break;
     }
 
+        // target's charm ability
+    if (GetBattlerCharmAbility(battlerDef) != ctx->abilities[battlerDef])
+    {
+        switch (GetBattlerCharmAbility(battlerDef))
+        {
+        case ABILITY_FUR_COAT:
+            if (usesDefStat)
+            {
+                modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(2.0));
+                if (ctx->updateFlags)
+                    RecordAbilityBattle(battlerDef, ABILITY_FUR_COAT);
+            }
+            break;
+        case ABILITY_GRASS_PELT:
+            if (ctx->terrain == B_TERRAIN_GRASSY && usesDefStat)
+            {
+                modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+                if (ctx->updateFlags)
+                    RecordAbilityBattle(battlerDef, ABILITY_GRASS_PELT);
+            }
+            break;
+        default:
+            break;
+        }
+    }
+
     // ally's abilities
     switch (ctx->abilities[GetPartnerBattler(battlerDef)])
     {
@@ -7519,6 +7598,7 @@ static inline uq4_12_t GetDefenderAbilitiesModifier(struct DamageContext *ctx)
 {
     bool32 recordAbility = FALSE;
     uq4_12_t modifier = UQ_4_12(1.0);
+    enum Ability charmAbility = GetBattlerCharmAbility(ctx->battlerDef);
 
     switch (ctx->abilities[ctx->battlerDef])
     {
@@ -7569,8 +7649,45 @@ static inline uq4_12_t GetDefenderAbilitiesModifier(struct DamageContext *ctx)
         break;
     }
 
-    if (recordAbility && ctx->updateFlags)
+        if (recordAbility && ctx->updateFlags)
         RecordAbilityBattle(ctx->battlerDef, ctx->abilities[ctx->battlerDef]);
+
+    // defender's charm ability
+    if (charmAbility != ctx->abilities[ctx->battlerDef])
+    {
+        switch (charmAbility)
+        {
+        case ABILITY_MULTISCALE:
+            if (ctx->abilities[ctx->battlerDef] != ABILITY_SHADOW_SHIELD
+             && IsBattlerAtMaxHp(ctx->battlerDef))
+            {
+                modifier = uq4_12_multiply(modifier, UQ_4_12(0.5));
+                if (ctx->updateFlags)
+                    RecordAbilityBattle(ctx->battlerDef, ABILITY_MULTISCALE);
+            }
+            break;
+        case ABILITY_FILTER:
+            if (ctx->abilities[ctx->battlerDef] != ABILITY_SOLID_ROCK
+             && ctx->abilities[ctx->battlerDef] != ABILITY_PRISM_ARMOR
+             && ctx->typeEffectivenessModifier >= UQ_4_12(2.0))
+            {
+                modifier = uq4_12_multiply(modifier, UQ_4_12(0.75));
+                if (ctx->updateFlags)
+                    RecordAbilityBattle(ctx->battlerDef, ABILITY_FILTER);
+            }
+            break;
+        case ABILITY_ICE_SCALES:
+            if (IsBattleMoveSpecial(ctx->move))
+            {
+                modifier = uq4_12_multiply(modifier, UQ_4_12(0.5));
+                if (ctx->updateFlags)
+                    RecordAbilityBattle(ctx->battlerDef, ABILITY_ICE_SCALES);
+            }
+            break;
+        default:
+            break;
+        }
+    }
 
     return modifier;
 }
@@ -7953,7 +8070,9 @@ s32 CalcCritChanceStage(struct DamageContext *ctx)
     }
     else if (gBattleMons[ctx->battlerAtk].volatiles.laserFocusTimer > 0
           || MoveAlwaysCrits(ctx->move)
-          || (ctx->abilities[ctx->battlerAtk] == ABILITY_MERCILESS && gBattleMons[ctx->battlerDef].status1 & STATUS1_PSN_ANY))
+          || ((ctx->abilities[ctx->battlerAtk] == ABILITY_MERCILESS
+            || GetBattlerCharmAbility(ctx->battlerAtk) == ABILITY_MERCILESS)
+            && (gBattleMons[ctx->battlerDef].status1 & STATUS1_PSN_ANY)))
     {
         critChance = CRITICAL_HIT_ALWAYS;
     }
@@ -7971,7 +8090,27 @@ s32 CalcCritChanceStage(struct DamageContext *ctx)
             critChance = ARRAY_COUNT(sCriticalHitOdds) - 1;
     }
 
-    if (critChance != CRITICAL_HIT_BLOCKED && (ctx->abilities[ctx->battlerDef] == ABILITY_BATTLE_ARMOR || ctx->abilities[ctx->battlerDef] == ABILITY_SHELL_ARMOR))
+    enum Ability charmAbility = GetBattlerCharmAbility(ctx->battlerDef);
+    enum Ability blockingAbility = ctx->abilities[ctx->battlerDef];
+
+    if (critChance != CRITICAL_HIT_BLOCKED
+     && (blockingAbility == ABILITY_BATTLE_ARMOR
+      || blockingAbility == ABILITY_SHELL_ARMOR
+      || charmAbility == ABILITY_BATTLE_ARMOR))
+    {
+        // Record ability only if move had 100% chance to get a crit
+        if (blockingAbility != ABILITY_BATTLE_ARMOR && blockingAbility != ABILITY_SHELL_ARMOR)
+            blockingAbility = ABILITY_BATTLE_ARMOR;
+
+        if (ctx->updateFlags)
+        {
+            if (critChance == CRITICAL_HIT_ALWAYS)
+                RecordAbilityBattle(ctx->battlerDef, blockingAbility);
+            else if (GetCriticalHitOdds(critChance) == 1)
+                RecordAbilityBattle(ctx->battlerDef, blockingAbility);
+        }
+        critChance = CRITICAL_HIT_BLOCKED;
+    }
     {
         // Record ability only if move had 100% chance to get a crit
         if (ctx->updateFlags)
@@ -8023,15 +8162,26 @@ s32 CalcCritChanceStageGen1(struct DamageContext *ctx)
     if (critChance > 255)
         critChance = 255;
 
-    if (ctx->abilities[ctx->battlerDef] == ABILITY_BATTLE_ARMOR || ctx->abilities[ctx->battlerDef] == ABILITY_SHELL_ARMOR)
+    enum Ability charmAbility = GetBattlerCharmAbility(ctx->battlerDef);
+    enum Ability blockingAbility = ctx->abilities[ctx->battlerDef];
+
+    if (blockingAbility == ABILITY_BATTLE_ARMOR
+     || blockingAbility == ABILITY_SHELL_ARMOR
+     || charmAbility == ABILITY_BATTLE_ARMOR)
     {
+        if (blockingAbility != ABILITY_BATTLE_ARMOR && blockingAbility != ABILITY_SHELL_ARMOR)
+            blockingAbility = ABILITY_BATTLE_ARMOR;
+
         if (ctx->updateFlags)
-            RecordAbilityBattle(ctx->battlerDef, ctx->abilities[ctx->battlerDef]);
+            RecordAbilityBattle(ctx->battlerDef, blockingAbility);
+
         critChance = CRITICAL_HIT_BLOCKED;
     }
     else if (gBattleMons[ctx->battlerAtk].volatiles.laserFocusTimer > 0
           || MoveAlwaysCrits(ctx->move)
-          || (ctx->abilities[ctx->battlerAtk] == ABILITY_MERCILESS && gBattleMons[ctx->battlerDef].status1 & STATUS1_PSN_ANY))
+          || ((ctx->abilities[ctx->battlerAtk] == ABILITY_MERCILESS
+            || GetBattlerCharmAbility(ctx->battlerAtk) == ABILITY_MERCILESS)
+            && (gBattleMons[ctx->battlerDef].status1 & STATUS1_PSN_ANY)))
     {
         critChance = CRITICAL_HIT_ALWAYS;
     }
@@ -8101,13 +8251,16 @@ s32 GetAdjustedDamage(struct DamageContext *ctx, s32 damage)
     {
         enduredHit = TRUE;
     }
-    else if (GetConfig(B_STURDY) >= GEN_5 && ctx->abilities[ctx->battlerDef] == ABILITY_STURDY && IsBattlerAtMaxHp(ctx->battlerDef))
-    {
-        enduredHit = TRUE;
-        RecordAbilityBattle(ctx->battlerDef, ABILITY_STURDY);
-        gLastUsedAbility = ABILITY_STURDY;
-        gBattleStruct->moveResultFlags[ctx->battlerDef] |= MOVE_RESULT_STURDIED;
-    }
+else if (GetConfig(B_STURDY) >= GEN_5
+      && (ctx->abilities[ctx->battlerDef] == ABILITY_STURDY
+       || GetBattlerCharmAbility(ctx->battlerDef) == ABILITY_STURDY)
+      && IsBattlerAtMaxHp(ctx->battlerDef))
+{
+    enduredHit = TRUE;
+    RecordAbilityBattle(ctx->battlerDef, ABILITY_STURDY);
+    gLastUsedAbility = ABILITY_STURDY;
+    gBattleStruct->moveResultFlags[ctx->battlerDef] |= MOVE_RESULT_STURDIED;
+}
     else if (ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_FOCUS_BAND && rand < GetBattlerHoldEffectParam(ctx->battlerDef))
     {
         enduredHit = TRUE;
@@ -8175,12 +8328,21 @@ static inline void MulByTypeEffectiveness(struct DamageContext *ctx, uq4_12_t *m
         mod = UQ_4_12(1.0);
     }
     else if ((ctx->moveType == TYPE_FIGHTING || ctx->moveType == TYPE_NORMAL) && defType == TYPE_GHOST
-        && (ctx->abilities[ctx->battlerAtk] == ABILITY_SCRAPPY || ctx->abilities[ctx->battlerAtk] == ABILITY_MINDS_EYE)
+        && (ctx->abilities[ctx->battlerAtk] == ABILITY_SCRAPPY
+         || ctx->abilities[ctx->battlerAtk] == ABILITY_MINDS_EYE
+         || GetBattlerCharmAbility(ctx->battlerAtk) == ABILITY_SCRAPPY)
         && mod == UQ_4_12(0.0))
     {
         mod = UQ_4_12(1.0);
         if (ctx->updateFlags)
-            RecordAbilityBattle(ctx->battlerAtk, ctx->abilities[ctx->battlerAtk]);
+        {
+            enum Ability ability = ctx->abilities[ctx->battlerAtk];
+
+            if (ability != ABILITY_SCRAPPY && ability != ABILITY_MINDS_EYE)
+                ability = ABILITY_SCRAPPY;
+
+            RecordAbilityBattle(ctx->battlerAtk, ability);
+        }
     }
 
     if (ctx->moveType == TYPE_PSYCHIC && defType == TYPE_DARK && gBattleMons[ctx->battlerDef].volatiles.miracleEye && mod == UQ_4_12(0.0))
@@ -8270,6 +8432,13 @@ static inline uq4_12_t CalcTypeEffectivenessMultiplierInternal(struct DamageCont
     enum Type types[3];
     GetBattlerTypes(ctx->battlerDef, FALSE, types);
 
+    enum Ability charmAbility = GetBattlerCharmAbility(ctx->battlerDef);
+    enum Ability groundingAbility = ctx->abilities[ctx->battlerDef];
+
+    // Charm Levitate cannot be bypassed by Mold Breaker or suppressed.
+    if (charmAbility == ABILITY_LEVITATE)
+        groundingAbility = ABILITY_LEVITATE;
+
     MulByTypeEffectiveness(ctx, &modifier, types[0]);
     if (types[1] != types[0])
         MulByTypeEffectiveness(ctx, &modifier, types[1]);
@@ -8290,17 +8459,24 @@ static inline uq4_12_t CalcTypeEffectivenessMultiplierInternal(struct DamageCont
             modifier = UQ_4_12(0.0);
     }
     else if (ctx->moveType == TYPE_GROUND
-        && !IsBattlerGroundedInverseCheck(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef], INVERSE_BATTLE, ctx->isAnticipation)
+        && !IsBattlerGroundedInverseCheck(ctx->battlerDef, groundingAbility, ctx->holdEffects[ctx->battlerDef], INVERSE_BATTLE, ctx->isAnticipation)
         && !(MoveIgnoresTypeIfFlyingAndUngrounded(ctx->move))
-        && !(ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_RING_TARGET && IS_BATTLER_OF_TYPE(ctx->battlerDef, TYPE_FLYING) && !IsBattlerUngroundedByAbilityItemOrEffect(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef])))
+        && !(ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_RING_TARGET && IS_BATTLER_OF_TYPE(ctx->battlerDef, TYPE_FLYING) && !IsBattlerUngroundedByAbilityItemOrEffect(ctx->battlerDef, groundingAbility, ctx->holdEffects[ctx->battlerDef])))
     {
         modifier = UQ_4_12(0.0);
-        if (ctx->updateFlags && (ctx->abilities[ctx->battlerDef] == ABILITY_LEVITATE || ctx->abilities[ctx->battlerDef] == ABILITY_EELEVATE))
+        if (ctx->updateFlags
+         && (ctx->abilities[ctx->battlerDef] == ABILITY_LEVITATE
+          || ctx->abilities[ctx->battlerDef] == ABILITY_EELEVATE
+          || charmAbility == ABILITY_LEVITATE))
         {
+            enum Ability blockingAbility = charmAbility == ABILITY_LEVITATE
+                ? ABILITY_LEVITATE
+                : ctx->abilities[ctx->battlerDef];
+
             gBattleStruct->moveResultFlags[ctx->battlerDef] |= (MOVE_RESULT_MISSED | MOVE_RESULT_DOESNT_AFFECT_FOE);
-            gLastUsedAbility = ctx->abilities[ctx->battlerDef];
+            gLastUsedAbility = blockingAbility;
             ctx->abilityBlocked = TRUE;
-            RecordAbilityBattle(ctx->battlerDef, ctx->abilities[ctx->battlerDef]);
+            RecordAbilityBattle(ctx->battlerDef, blockingAbility);
         }
         else if (ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_AIR_BALLOON)
         {
@@ -8314,7 +8490,7 @@ static inline uq4_12_t CalcTypeEffectivenessMultiplierInternal(struct DamageCont
 
     // Thousand Arrows ignores type modifiers for flying mons
     if (MoveIgnoresTypeIfFlyingAndUngrounded(ctx->move)
-     && !IsBattlerGrounded(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef])
+     && !IsBattlerGrounded(ctx->battlerDef, groundingAbility, ctx->holdEffects[ctx->battlerDef])
      && IS_BATTLER_OF_TYPE(ctx->battlerDef, TYPE_FLYING))
     {
         modifier = UQ_4_12(1.0);
@@ -8325,7 +8501,7 @@ static inline uq4_12_t CalcTypeEffectivenessMultiplierInternal(struct DamageCont
         && ctx->moveType == TYPE_GROUND
         && ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_IRON_BALL
         && IS_BATTLER_OF_TYPE(ctx->battlerDef, TYPE_FLYING)
-        && !IsBattlerGrounded(ctx->battlerDef, ctx->abilities[ctx->battlerDef], HOLD_EFFECT_NONE) // We want to ignore Iron Ball so skip item check
+        && !IsBattlerGrounded(ctx->battlerDef, groundingAbility, HOLD_EFFECT_NONE) // We want to ignore Iron Ball so skip item check
         && !FlagGet(B_FLAG_INVERSE_BATTLE))
     {
         modifier = UQ_4_12(1.0);
@@ -10540,6 +10716,14 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
         break;
     }
 
+    // Target's charm ability
+    if (GetBattlerCharmAbility(battlerDef) == ABILITY_SAND_VEIL
+     && cv->abilities[battlerDef] != ABILITY_SAND_VEIL
+     && (attackerWeather & B_WEATHER_SANDSTORM))
+    {
+    calc = (calc * 80) / 100; // 1.2 sand veil loss
+    }
+
     // Attacker's ally's ability
     enum BattlerId atkAlly = GetPartnerBattler(battlerAtk);
     switch (cv->abilities[atkAlly])
@@ -11264,3 +11448,5 @@ bool32 IsAsleepOrComatose(enum BattlerId battler, enum Ability ability)
 {
     return (gBattleMons[battler].status1 & STATUS1_SLEEP) || ability == ABILITY_COMATOSE;
 }
+
+
