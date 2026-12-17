@@ -4838,54 +4838,28 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 === TRAINER_PHOEBE ===
 Name: Phoebe
-Class: Elite Four
-Pic: Elite Four Phoebe
+Class: Expert
+Pic: Expert F
 Gender: Female
-Music: Elite Four
-Items: Full Restore / Full Restore
+Music: Intense
 Double Battle: No
 AI: Basic Trainer
-Mugshot: Green
 
-Dusclops
-Level: 48
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Punch
-- Confuse Ray
-- Curse
-- Protect
+Emolga (F)
+Level: 26
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Nuzzle
+- Shock Wave
+- Acrobatics
+- Tickle
 
-Banette
-Level: 49
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Ball
-- Grudge
-- Will O Wisp
-- Feint Attack
-
-Sableye
-Level: 50
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Ball
-- Double Team
-- Night Shade
-- Feint Attack
-
-Banette
-Level: 49
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Ball
-- Psychic
-- Thunderbolt
-- Facade
-
-Dusclops @ Sitrus Berry
-Level: 51
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Shadow Ball
-- Ice Beam
-- Rock Slide
-- Earthquake
+Noctowl (F)
+Level: 26
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Reflect
+- Extrasensory
+- Air Slash
+- Echoed Voice
 
 === TRAINER_GLACIA ===
 Name: Glacia
@@ -5080,16 +5054,16 @@ Class: Leader
 Pic: Leader Wattson
 Gender: Female
 Music: Female
-Items: Super Potion
+Items: Hyper Potion
 Double Battle: No
-AI: Smart Trainer
+AI: Smart Trainer / Force Setup First Turn
 Mugshot: Blue
 
 Swellow (F)
 Level: 28
 Ability: Guts
 Nature: Jolly
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 31 Spe
 - Endeavor
 - Brave Bird
 - Tailwind
@@ -5104,7 +5078,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Air Slash
 - Tailwind
 
-Minior
+Minior Blue
 Level: 28
 IVs: 31 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 - Acrobatics
@@ -5115,7 +5089,7 @@ IVs: 31 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 Togekiss (F) @ Sitrus Berry
 Level: 29
 Ability: Serene Grace
-IVs: 31 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+IVs: 31 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 31 Spe
 - Dazzling Gleam
 - Air Slash
 - Aura Sphere
@@ -7586,8 +7560,8 @@ Staravia (M)
 Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_HUGH ===
-Name: Hugh
+=== TRAINER_ELIO ===
+Name: Elio
 Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
@@ -7595,13 +7569,21 @@ Music: Cool
 Double Battle: No
 AI: Basic Trainer
 
-Wingull
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Pidgeotto (M)
+Level: 26
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Air Slash
+- Quick Attack
+- Twister
+- Whirlwind
 
-Tropius
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Skarmory (M)
+Level: 26
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Agility
+- Metal Claw
+- Wing Attack
+- Slash 
 
 === TRAINER_PHIL ===
 Name: Phil
@@ -11012,8 +10994,8 @@ Spoink
 Level: 36
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-=== TRAINER_KATHLEEN ===
-Name: Kathleen
+=== TRAINER_SERENA ===
+Name: Serena
 Class: Hex Maniac
 Pic: Hex Maniac
 Gender: Female
@@ -11021,9 +11003,10 @@ Music: Suspicious
 Double Battle: No
 AI: Basic Trainer
 
-Kadabra
-Level: 36
+Togetic (F) @ Eviolite
+Level: 26
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Metronome
 
 === TRAINER_CLIFFORD ===
 Name: Clifford

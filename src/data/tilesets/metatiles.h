@@ -267,3 +267,9 @@ const u16 gMetatileAttributes_Karadune[] = INCBIN_U16("data/tilesets/secondary/k
 
 const u16 gMetatiles_Desert[] = INCBIN_U16("data/tilesets/primary/desert/metatiles.bin");
 const u16 gMetatileAttributes_Desert[] = INCBIN_U16("data/tilesets/primary/desert/metatile_attributes.bin");
+
+const u16 gMetatiles_Celeste[] = INCBIN_U16("data/tilesets/secondary/celeste/metatiles.bin");
+const u16 gMetatileAttributes_Celeste[] = INCBIN_U16("data/tilesets/secondary/celeste/metatile_attributes.bin");
+
+const u16 gMetatiles_Gym[] = INCBIN_U16("data/tilesets/primary/gym/metatiles.bin");
+const u16 gMetatileAttributes_Gym[] = INCBIN_U16("data/tilesets/primary/gym/metatile_attributes.bin");

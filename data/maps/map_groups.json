@@ -39,7 +39,8 @@
     "gMapGroup_IndoorSerenado",
     "gMapGroup_IndoorQuilspring",
     "gMapGroup_IndoorFellhaven",
-    "gMapGroup_IndoorSundara"
+    "gMapGroup_IndoorSundara",
+    "gMapGroup_IndoorVeilbora"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -709,5 +710,13 @@
     "SundaraVillage_House1",
     "SundaraVillage_House2",
     "SundaraVillage_House3"
+  ],
+  "gMapGroup_IndoorVeilbora": [
+    "VeilboraTown_PC",
+    "VeilboraTown_Gym",
+    "VeilboraTown_House1",
+    "VeilboraTown_House2",
+    "VeilboraTown_House3",
+    "VeilboraTown_House4"
   ]
 }

@@ -1050,3 +1050,25 @@ const struct Tileset gTileset_Desert =
     .metatileAttributes = gMetatileAttributes_Desert,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_Celeste =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Celeste,
+    .palettes = gTilesetPalettes_Celeste,
+    .metatiles = gMetatiles_Celeste,
+    .metatileAttributes = gMetatileAttributes_Celeste,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_Gym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Gym,
+    .palettes = gTilesetPalettes_Gym,
+    .metatiles = gMetatiles_Gym,
+    .metatileAttributes = gMetatileAttributes_Gym,
+    .callback = NULL,
+};

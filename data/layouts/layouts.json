@@ -5120,6 +5120,66 @@
       "secondary_tileset": "gTileset_Route1",
       "border_filepath": "data/layouts/Route12/border.bin",
       "blockdata_filepath": "data/layouts/Route12/map.bin"
+    },
+    {
+      "id": "LAYOUT_VEILBORA_TOWN_PC",
+      "name": "VeilboraTown_PC_Layout",
+      "width": 15,
+      "height": 10,
+      "primary_tileset": "gTileset_Indoor",
+      "secondary_tileset": "gTileset_pc",
+      "border_filepath": "data/layouts/VeilboraTown_PC/border.bin",
+      "blockdata_filepath": "data/layouts/VeilboraTown_PC/map.bin"
+    },
+    {
+      "id": "LAYOUT_VEILBORA_TOWN_HOUSE1",
+      "name": "VeilboraTown_House1_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_Indoor",
+      "secondary_tileset": "gTileset_pc",
+      "border_filepath": "data/layouts/VeilboraTown_House1/border.bin",
+      "blockdata_filepath": "data/layouts/VeilboraTown_House1/map.bin"
+    },
+    {
+      "id": "LAYOUT_VEILBORA_TOWN_HOUSE2",
+      "name": "VeilboraTown_House2_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_Indoor",
+      "secondary_tileset": "gTileset_pc",
+      "border_filepath": "data/layouts/VeilboraTown_House2/border.bin",
+      "blockdata_filepath": "data/layouts/VeilboraTown_House2/map.bin"
+    },
+    {
+      "id": "LAYOUT_VEILBORA_TOWN_HOUSE3",
+      "name": "VeilboraTown_House3_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_Indoor",
+      "secondary_tileset": "gTileset_pc",
+      "border_filepath": "data/layouts/VeilboraTown_House3/border.bin",
+      "blockdata_filepath": "data/layouts/VeilboraTown_House3/map.bin"
+    },
+    {
+      "id": "LAYOUT_VEILBORA_TOWN_HOUSE4",
+      "name": "VeilboraTown_House4_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_Indoor",
+      "secondary_tileset": "gTileset_pc",
+      "border_filepath": "data/layouts/VeilboraTown_House4/border.bin",
+      "blockdata_filepath": "data/layouts/VeilboraTown_House4/map.bin"
+    },
+    {
+      "id": "LAYOUT_VEILBORA_TOWN_GYM",
+      "name": "VeilboraTown_Gym_Layout",
+      "width": 37,
+      "height": 64,
+      "primary_tileset": "gTileset_Gym",
+      "secondary_tileset": "gTileset_Celeste",
+      "border_filepath": "data/layouts/VeilboraTown_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/VeilboraTown_Gym/map.bin"
     }
   ]
 }

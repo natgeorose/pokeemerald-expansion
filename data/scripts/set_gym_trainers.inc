@@ -2,7 +2,7 @@ Common_EventScript_SetGymTrainers::
 	switch VAR_0x8008
 	case 1, QuilspringTown_Gym_SetGymTrainers
 	case 2, SundaraVillage_Gym_SetGymTrainers
-	case 3, MauvilleCity_Gym_SetGymTrainers
+	case 3, VeilboraTown_Gym_SetGymTrainers
 	case 4, LavaridgeTown_Gym_SetGymTrainers
 	case 5, PetalburgCity_Gym_SetGymTrainers
 	case 6, FortreeCity_Gym_SetGymTrainers
@@ -24,11 +24,10 @@ SundaraVillage_Gym_SetGymTrainers::
 	settrainerflag TRAINER_ASHLEY
 	return
 
-MauvilleCity_Gym_SetGymTrainers::
-	settrainerflag TRAINER_SHAWN
-	settrainerflag TRAINER_BEN
-	settrainerflag TRAINER_VIVIAN
-	settrainerflag TRAINER_ANGELO
+VeilboraTown_Gym_SetGymTrainers::
+	settrainerflag TRAINER_SERENA
+	settrainerflag TRAINER_ELIO
+	settrainerflag TRAINER_PHOEBE
 	return
 
 LavaridgeTown_Gym_SetGymTrainers::
@@ -68,7 +67,6 @@ MossdeepCity_Gym_SetGymTrainers::
 	settrainerflag TRAINER_MAURA
 	settrainerflag TRAINER_SYLVIA
 	settrainerflag TRAINER_NATE
-	settrainerflag TRAINER_KATHLEEN
 	settrainerflag TRAINER_CLIFFORD
 	settrainerflag TRAINER_MACEY
 	settrainerflag TRAINER_NICHOLAS

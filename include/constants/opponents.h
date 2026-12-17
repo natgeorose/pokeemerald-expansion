@@ -402,7 +402,7 @@
 #define TRAINER_NICOLAS_5                   396
 #define TRAINER_AARON                       397
 #define TRAINER_JORDY                       398
-#define TRAINER_HUGH                        399
+#define TRAINER_ELIO                        399
 #define TRAINER_PHIL                        400
 #define TRAINER_JARED                       401
 #define TRAINER_HUMBERTO                    402
@@ -586,7 +586,7 @@
 #define TRAINER_CLARENCE                    580
 #define TRAINER_TERRY                       581
 #define TRAINER_NATE                        582
-#define TRAINER_KATHLEEN                    583
+#define TRAINER_SERENA                    583
 #define TRAINER_CLIFFORD                    584
 #define TRAINER_NICHOLAS                    585
 #define TRAINER_GRUNT_SPACE_CENTER_3        586

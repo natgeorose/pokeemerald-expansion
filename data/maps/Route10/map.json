@@ -2,7 +2,7 @@
   "id": "MAP_ROUTE10",
   "name": "Route10",
   "layout": "LAYOUT_ROUTE10",
-  "music": "MUS_B_PIKE",
+  "music": "MUS_BW12_131",
   "region_map_section": "MAPSEC_ROUTE_10",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -24,7 +24,47 @@
       "direction": "right"
     }
   ],
-  "object_events": [],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MINER",
+      "x": 9,
+      "y": 16,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route10_EventScript_Worker",
+      "flag": "FLAG_DEFEATED_VEILBORA_GYM"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MINER",
+      "x": 8,
+      "y": 16,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route10_EventScript_Worker",
+      "flag": "FLAG_DEFEATED_VEILBORA_GYM"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MINER",
+      "x": 10,
+      "y": 16,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route10_EventScript_Worker",
+      "flag": "FLAG_DEFEATED_VEILBORA_GYM"
+    }
+  ],
   "warp_events": [
     {
       "x": 52,

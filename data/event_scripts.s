@@ -1314,3 +1314,15 @@ EventScript_VsSeekerChargingDone::
 	.include "data/maps/KaraduneTown/scripts.inc"
 
 	.include "data/maps/Route12/scripts.inc"
+
+	.include "data/maps/VeilboraTown_PC/scripts.inc"
+
+	.include "data/maps/VeilboraTown_House1/scripts.inc"
+
+	.include "data/maps/VeilboraTown_House2/scripts.inc"
+
+	.include "data/maps/VeilboraTown_House3/scripts.inc"
+
+	.include "data/maps/VeilboraTown_House4/scripts.inc"
+
+	.include "data/maps/VeilboraTown_Gym/scripts.inc"
