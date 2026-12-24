@@ -168,10 +168,9 @@ Speaker_Phoebe:
     .string "Phoebe$"
 
 VeilboraTown_Gym_EventScript_Phoebe::
-	lockall
 	trainerbattle_single TRAINER_PHOEBE, VeilboraTown_Gym_Text_PhoebeIntro, VeilboraTown_Gym_Text_PhoebeDefeat
 	setspeaker Speaker_Phoebe
-	msgbox VeilboraTown_Gym_Text_PhoebePostBattle, MSGBOX_NPC
+	msgbox VeilboraTown_Gym_Text_PhoebePostBattle, MSGBOX_AUTOCLOSE
 	end
 
 VeilboraTown_Gym_Text_PhoebeIntro:

@@ -79,7 +79,7 @@
       "y": 39,
       "elevation": 3,
       "item": "ITEM_IRON",
-      "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_126_IRON"
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE_10_HEART_SCALE"
     },
     {
       "type": "hidden_item",
@@ -95,7 +95,7 @@
       "y": 60,
       "elevation": 3,
       "item": "ITEM_BIG_PEARL",
-      "flag": "FLAG_HIDDEN_ITEM_UNDERWATER_126_BIG_PEARL"
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE_10_PP_UP"
     },
     {
       "type": "hidden_item",

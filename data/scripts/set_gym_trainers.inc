@@ -44,7 +44,7 @@ PetalburgCity_Gym_SetGymTrainers::
 	settrainerflag TRAINER_PARKER
 	settrainerflag TRAINER_GEORGE
 	settrainerflag TRAINER_BERKE
-	settrainerflag TRAINER_MARY
+	settrainerflag TRAINER_LACEY
 	settrainerflag TRAINER_ALEXIA
 	settrainerflag TRAINER_JODY
 	return

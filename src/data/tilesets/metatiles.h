@@ -273,3 +273,6 @@ const u16 gMetatileAttributes_Celeste[] = INCBIN_U16("data/tilesets/secondary/ce
 
 const u16 gMetatiles_Gym[] = INCBIN_U16("data/tilesets/primary/gym/metatiles.bin");
 const u16 gMetatileAttributes_Gym[] = INCBIN_U16("data/tilesets/primary/gym/metatile_attributes.bin");
+
+const u16 gMetatiles_Icecave[] = INCBIN_U16("data/tilesets/secondary/icecave/metatiles.bin");
+const u16 gMetatileAttributes_Icecave[] = INCBIN_U16("data/tilesets/secondary/icecave/metatile_attributes.bin");

@@ -468,7 +468,10 @@
     "ErewoodGrove_B1F",
     "CoalscorchQuarry",
     "CoalscorchQuarry_B1F",
-    "CoalscorchQuarry_B2F"
+    "CoalscorchQuarry_B2F",
+    "Route10_1F",
+    "Route10_B1F",
+    "Route10_B2F"
   ],
   "gMapGroup_IndoorDynamic": [
     "SecretBase_RedCave1",

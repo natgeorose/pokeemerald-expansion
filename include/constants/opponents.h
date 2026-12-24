@@ -51,8 +51,8 @@
 #define TRAINER_NOAH                         45
 #define TRAINER_FOSTER                       46
 #define TRAINER_JESSE                      47
-#define TRAINER_DUSTY_3                      48
-#define TRAINER_DUSTY_4                      49
+#define TRAINER_MASON                      48
+#define TRAINER_GLENN                      49
 #define TRAINER_DUSTY_5                      50
 #define TRAINER_GABBY_AND_TY_1               51
 #define TRAINER_GABBY_AND_TY_2               52
@@ -70,7 +70,7 @@
 #define TRAINER_RICKY_1                      64
 #define TRAINER_SIMON                        65
 #define TRAINER_CHARLIE                      66
-#define TRAINER_RICKY_2                      67
+#define TRAINER_CLETIS                      67
 #define TRAINER_RICKY_3                      68
 #define TRAINER_RICKY_4                      69
 #define TRAINER_RICKY_5                      70
@@ -92,7 +92,7 @@
 #define TRAINER_WILTON_4                     86
 #define TRAINER_WILTON_5                     87
 #define TRAINER_WARREN                       88
-#define TRAINER_MARY                         89
+#define TRAINER_LACEY                         89
 #define TRAINER_ALEXIA                       90
 #define TRAINER_JODY                         91
 #define TRAINER_WENDY                        92
@@ -222,7 +222,7 @@
 #define TRAINER_GABE                     216
 #define TRAINER_AUTUMN                      217
 #define TRAINER_WILLIS                      218
-#define TRAINER_ETHAN_2                     219
+#define TRAINER_TYSON                     219
 #define TRAINER_ETHAN_3                     220
 #define TRAINER_ETHAN_4                     221
 #define TRAINER_ETHAN_5                     222
@@ -477,7 +477,7 @@
 #define TRAINER_CAROL                       471
 #define TRAINER_NANCY                       472
 #define TRAINER_LORIE                      473
-#define TRAINER_DIANA_1                     474
+#define TRAINER_DIANA                     474
 #define TRAINER_CEDRIC                      475
 #define TRAINER_IRENE                       476
 #define TRAINER_DIANA_2                     477
@@ -706,7 +706,7 @@
 #define TRAINER_JOSEPH                      700
 #define TRAINER_ALYSSA                      701
 #define TRAINER_MARCOS                      702
-#define TRAINER_RHETT                       703
+#define TRAINER_BRAYDON                       703
 #define TRAINER_TYRON                       704
 #define TRAINER_SELENA                      705
 #define TRAINER_OPAL                      706

@@ -1326,3 +1326,9 @@ EventScript_VsSeekerChargingDone::
 	.include "data/maps/VeilboraTown_House4/scripts.inc"
 
 	.include "data/maps/VeilboraTown_Gym/scripts.inc"
+
+	.include "data/maps/Route10_1F/scripts.inc"
+
+	.include "data/maps/Route10_B1F/scripts.inc"
+
+	.include "data/maps/Route10_B2F/scripts.inc"

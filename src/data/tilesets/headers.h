@@ -1072,3 +1072,14 @@ const struct Tileset gTileset_Gym =
     .metatileAttributes = gMetatileAttributes_Gym,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_Icecave =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Icecave,
+    .palettes = gTilesetPalettes_Icecave,
+    .metatiles = gMetatiles_Icecave,
+    .metatileAttributes = gMetatileAttributes_Icecave,
+    .callback = NULL,
+};

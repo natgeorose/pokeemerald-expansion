@@ -5180,6 +5180,36 @@
       "secondary_tileset": "gTileset_Celeste",
       "border_filepath": "data/layouts/VeilboraTown_Gym/border.bin",
       "blockdata_filepath": "data/layouts/VeilboraTown_Gym/map.bin"
+    },
+    {
+      "id": "LAYOUT_ROUTE10_1F",
+      "name": "Route10_1F_Layout",
+      "width": 100,
+      "height": 72,
+      "primary_tileset": "gTileset_Serenado",
+      "secondary_tileset": "gTileset_Icecave",
+      "border_filepath": "data/layouts/Route10_1F/border.bin",
+      "blockdata_filepath": "data/layouts/Route10_1F/map.bin"
+    },
+    {
+      "id": "LAYOUT_ROUTE10_B1F",
+      "name": "Route10_B1F_Layout",
+      "width": 80,
+      "height": 52,
+      "primary_tileset": "gTileset_Serenado",
+      "secondary_tileset": "gTileset_Icecave",
+      "border_filepath": "data/layouts/Route10_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/Route10_B1F/map.bin"
+    },
+    {
+      "id": "LAYOUT_ROUTE10_B2F",
+      "name": "Route10_B2F_Layout",
+      "width": 74,
+      "height": 74,
+      "primary_tileset": "gTileset_Serenado",
+      "secondary_tileset": "gTileset_Icecave",
+      "border_filepath": "data/layouts/Route10_B2F/border.bin",
+      "blockdata_filepath": "data/layouts/Route10_B2F/map.bin"
     }
   ]
 }

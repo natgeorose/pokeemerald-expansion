@@ -2052,3 +2052,22 @@ const u16 gTilesetPalettes_Gym[][16] =
 };
 
 const u32 gTilesetTiles_Gym[] = INCBIN_U32("data/tilesets/primary/gym/tiles.4bpp.lz");
+
+const u16 gTilesetPalettes_Icecave[][16] =
+{
+    INCBIN_U16("data/tilesets/secondary/icecave/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/icecave/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/icecave/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/icecave/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/icecave/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/icecave/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/icecave/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/icecave/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/icecave/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/icecave/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/icecave/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/icecave/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/icecave/palettes/12.gbapal"),
+};
+
+const u32 gTilesetTiles_Icecave[] = INCBIN_U32("data/tilesets/secondary/icecave/tiles.4bpp.lz");

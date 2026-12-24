@@ -5243,3 +5243,183 @@ Route8_Text_LylePostBattle:
     .string "Your strategy was better than mine.\n"
     .string "I'll give you that!$"
 
+Route10_Text_GarrisonIntro:
+    .string "I'm hiking all the way up to the\n"
+    .string "Pokémon League!\l"
+    .string "You won't be able to stop me!$"
+
+Route10_Text_GarrisonDefeat:
+    .string "Noooo!!$"
+
+Route10_Text_GarrisonPostBattle:
+    .string "Grr we'll have to regroup in order\n"
+    .string "to continue our climb!$"
+
+Route10_Text_TysonIntro:
+    .string "I'm came all the way here to catch\n"
+    .string "a rare Ice Type!\p"
+    .string "Let me show you!$"
+
+Route10_Text_TysonDefeat:
+    .string "How could you?!$"
+
+Route10_Text_TysonPostBattle:
+    .string "Aww and I worked so hard to find\n"
+    .string "that Pokémon...$"
+
+Route10_Text_DianaIntro:
+    .string "...almost at Reme City...\n"
+    .string "...limbs... going numb...\l"
+    .string "Need... battle to warm up...$"
+
+Route10_Text_DianaDefeat:
+    .string "...too cold...$"
+
+Route10_Text_DianaPostBattle:
+    .string "Why... didn't I... bring\n"
+    .string "a Fire Pokémon...$"
+
+Route10_Text_AuronIntro:
+    .string "I've been training in these\n"
+    .string "mountains for longer than you've\l"
+    .string "been alive, kiddo!\p"
+    .string "I'm not about to lose!$"
+
+Route10_Text_AuronDefeat:
+    .string "What?!$"
+
+Route10_Text_AuronPostBattle:
+    .string "Hmm you've certainly got some\n"
+    .string "spark of genius in you.$"
+
+Route10_Text_MasonIntro:
+    .string "Watch where you're walking, kid!\p"
+    .string "There's valuable fossils around\n"
+    .string "these parts!\p"
+    .string "I'll show you!$"
+
+Route10_Text_MasonDefeat:
+    .string "My Pokémon!$"
+
+Route10_Text_MasonPostBattle:
+    .string "You're Pokémon seem pretty\n"
+    .string "valuable as well,\l"
+	.string "let me take a look at them!$"
+
+Route10_Text_LaceyIntro:
+    .string "I rule this route, get out of\n"
+    .string "my way if you can't keep up!$"
+
+Route10_Text_LaceyDefeat:
+    .string "No way!$"
+
+Route10_Text_LaceyPostBattle:
+    .string "Well you certainly can keep up,\n"
+    .string "let's battle again sometime!$"
+
+Route10_Text_VanessaIntro:
+    .string "Look at my Pokémon!$"
+
+Route10_Text_VanessaDefeat:
+    .string "My babies!$"
+
+Route10_Text_VanessaPostBattle:
+    .string "How dare you be so rude and\n"
+    .string "violent with my little babies,\l"
+    .string "I won't forget this!$"
+
+Route10_Text_BraydonIntro:
+	.string "If you're not on your guard,\n"
+	.string "you're in for some pain!$"
+
+Route10_Text_BraydonDefeat:
+	.string "You're surprisingly good!$"
+
+Route10_Text_BraydonPostBattle:
+	.string "My surprise attack ended in\n"
+	.string "failure...$"
+
+Route10_1F_Text_JocelynIntro:
+    .string "You found my secret training spot!\n"
+    .string "I'll fight you for it!$"
+
+Route10_1F_Text_JocelynDefeat:
+    .string "No please!$"
+
+Route10_1F_Text_JocelynPostBattle:
+    .string "I love these caves, the cool air\n"
+    .string "helps me concentrate as I train.$"
+
+Route10_1F_Text_CletisIntro:
+    .string "This cave is colder than any\n"
+    .string "other in Serenado!\p"
+    .string "I have to research it more!$"
+
+Route10_1F_Text_CletisDefeat:
+    .string "Ooh how intriguing!$"
+
+Route10_1F_Text_CletisPostBattle:
+    .string "I'll have to sutdy your progress\n"
+    .string "as well, much to do.$"
+
+Route10_1F_Text_GlennIntro:
+    .string "Keep running around sonny!\n"
+    .string "It'll keep you warm in these\l"
+    .string "freezing caves!$"
+
+Route10_1F_Text_GlennDefeat:
+    .string "What a hot battle!$"
+
+Route10_1F_Text_GlennPostBattle:
+    .string "Well that's certainly one\n"
+    .string "way to stay warm!$"
+
+Route10_B1F_Text_ShelbyIntro:
+    .string "Slow down Stop running!$"
+
+Route10_B1F_Text_ShelbyDefeat:
+    .string "Hmmmm??$"
+
+Route10_B1F_Text_ShelbyPostBattle:
+    .string "Kids these days, always\n"
+    .string "rushing around.$"
+
+Route10_B1F_Text_MarcelIntro:
+    .string "If you want to get through\n"
+    .string "to Reme City, you'll have to\l"
+    .string "get through me!\p"
+    .string "Let's see how good you are!$"
+
+Route10_B1F_Text_MarcelDefeat:
+    .string "Wow you are good!$"
+
+Route10_B1F_Text_MarcelPostBattle:
+    .string "It's not too much further to\n"
+    .string "Reme City, good luck!$"
+
+Route10_B2F_Text_AbigailIntro:
+	.string "The triathlon is hard to train for.\p"
+	.string "You have to complete three events:\n"
+	.string "swimming, cycling, and running.$"
+
+Route10_B2F_Text_AbigailDefeat:
+	.string "Pokémon battles are also hard!$"
+
+Route10_B2F_Text_AbigailPostBattle:
+	.string "This is my favorite training spot,\n"
+	.string "and also my favorite rest spot.\l"
+	.string "It's important to get proper rest.$"
+
+Route10_B2F_Text_AndresIntro:
+    .string "There's rumors of an ancient\n"
+    .string "Pokémon that lives around here,\l"
+    .string "I'm going to find it!$"
+
+Route10_B2F_Text_AndresDefeat:
+    .string "Will you look at that!$"
+
+Route10_B2F_Text_AndresPostBattle:
+    .string "Well instead I found your\n"
+    .string "Pokémon, that's something.\p"
+    .string "I won't stop looking until I\n"
+    .string "find that rare Pokémon though.$"
